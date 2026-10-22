@@ -1,6 +1,6 @@
 {
   "name": "studyrare-brand",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Canonical brand kit for every StudyRare app. Single source of truth for colors, typography, motif, logo, slide master.",
   "private": false,
   "license": "MIT",
@@ -24,7 +24,8 @@
     },
     "./theme.css": "./theme.css",
     "./brand-guide.css": "./brand-guide.css",
-    "./assets/*": "./assets/*"
+    "./assets/*": "./assets/*",
+    "./fonts/*": "./fonts/*"
   },
   "typesVersions": {
     "*": {
@@ -38,7 +39,8 @@
     "tokens.json",
     "theme.css",
     "brand-guide.css",
-    "assets"
+    "assets",
+    "fonts"
   ],
   "scripts": {
     "build": "tsc",
