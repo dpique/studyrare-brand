@@ -13,7 +13,7 @@ inlined so it opens from a double-click with no network.
 | Family | Files | Weights |
 |---|---|---|
 | Schibsted Grotesk (headings) | `schibsted-grotesk-var-*.woff2` | 400 to 900, one variable file |
-| Nunito Sans (body) | `nunito-sans-var-*.woff2` | 200 to 1000 with optical size 6 to 12, one variable file |
+| Nunito Sans (body) | `nunito-sans-var-*.woff2`, `nunito-sans-var-italic-*.woff2` | 200 to 1000 with optical size 6 to 12, upright and italic, one variable file each (the italic carries gene symbols) |
 | IBM Plex Mono (data, sequences) | `ibm-plex-mono-{400,500}-*.woff2` | 400, 500 |
 
 Each family comes in a `latin` and a `latin-ext` file; the browser fetches the
