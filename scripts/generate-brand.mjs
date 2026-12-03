@@ -19,6 +19,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { WEB_CSS, WEB_DIR, builtFrom, fingerprint } from "./web-fonts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const brandRoot = path.join(__dirname, "..");
@@ -30,6 +31,20 @@ const brandGuidePath = path.join(brandRoot, "brand-guide.css");
 const tokens = JSON.parse(fs.readFileSync(tokensPath, "utf8"));
 const { navy, periwinkle, amber, sage, semantic, error } = tokens.colors;
 const { motif, typography, spacing, shadows, motion } = tokens;
+
+// fonts/web.css must have been built from the list in tokens.json; it is written
+// by `npm run fetch-fonts` (the only step that reaches the network).
+const webCssPath = path.join(brandRoot, WEB_CSS);
+const webCss = fs.existsSync(webCssPath) ? fs.readFileSync(webCssPath, "utf8") : null;
+if (builtFrom(webCss) !== fingerprint(typography.webFonts)) {
+  throw new Error(`${WEB_CSS} is missing or was built from a different typography.webFonts list. Run \`npm run fetch-fonts\`, then \`npm run generate\`.`);
+}
+
+/** fonts/web.css with every file inlined, for a page that must open from a double-click with no network. */
+function inlineWebFonts() {
+  return webCss.replace(/url\("\.\/web\/([^"]+)"\)/g, (_, file) =>
+    `url("data:font/woff2;base64,${fs.readFileSync(path.join(brandRoot, WEB_DIR, file)).toString("base64")}")`);
+}
 
 function buildThemeCss() {
   const lines = [
@@ -199,8 +214,9 @@ function buildCanvaSheet() {
   ].join("\n");
 }
 
-// v3: emit a SELF-CONTAINED style guide — values baked from tokens, images inlined,
-// fonts via CDN. Works from a double-click (file://); still regenerated from tokens.json.
+// v3: emit a SELF-CONTAINED style guide: values baked from tokens, images and
+// fonts inlined. Works from a double-click (file://) with no network; still
+// regenerated from tokens.json.
 function buildStyleGuide() {
   const F = typography.fontFamily;
   let logo = "";
@@ -215,8 +231,9 @@ function buildStyleGuide() {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>StudyRare Design System</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+${inlineWebFonts()}
+</style>
 <style>
 /* GENERATED from tokens.json by generate-brand.mjs — self-contained. Do not hand-edit. */
 *{box-sizing:border-box;margin:0;padding:0}
