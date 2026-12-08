@@ -46,6 +46,7 @@
     "build": "tsc",
     "generate": "node scripts/generate-brand.mjs",
     "fetch-fonts": "node scripts/fetch-web-fonts.mjs",
+    "derive-logo": "node scripts/derive-logo.mjs",
     "prepublishOnly": "npm run generate && npm run build"
   },
   "devDependencies": {
